@@ -1,0 +1,5 @@
+@EndUserText.label: 'Service Definition Sumatoria de ventas'
+define service ZSD_SUMATORIA_DM {
+  expose ZC_TOTAL_DM as VentaTotal;
+  expose ZC_INDI_DM  as VentaIndividual;
+}

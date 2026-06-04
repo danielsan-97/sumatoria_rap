@@ -1,0 +1,47 @@
+managed implementation in class zcl_bp_i_total_dm unique;
+strict ( 2 );
+
+with draft;
+define behavior for ZI_TOTAL_DM //alias <alias_name>
+persistent table zdm_ventatotal
+draft table zdm_dventatotal
+lock master total etag last_change_at
+authorization master ( instance )
+etag master last_changed_by
+{
+  create ( authorization : global );
+  update;
+  delete;
+  field ( readonly: update ) cc_vendedor;
+  association _totoindi { create; with draft; }
+
+  draft action Edit;
+  draft action Activate optimized;
+  draft action Discard;
+  draft action  Resume;
+  draft determine action Prepare;
+
+  mapping for zdm_ventatotal corresponding;
+
+//  determination clacularPrecioTotal on modify {field venta, moneda; }
+//  determination clacularPrecioTotal on save { create; update; field venta, moneda; }
+
+
+}
+
+define behavior for ZI_INDI_DM //alias <alias_name>
+persistent table zdm_ventaindi
+draft table zdm_dventaindi
+lock dependent by _inditotot
+authorization dependent by _inditotot
+etag master last_change_at
+{
+  update;
+  delete;
+  field ( readonly : update ) id_cliente;
+  field (readonly ) cc_vendedor;
+  association _inditotot  { with draft; }
+  mapping for zdm_ventaindi corresponding;
+
+  determination clacularPrecioTotal on modify {field venta, moneda; }
+}

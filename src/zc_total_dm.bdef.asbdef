@@ -1,0 +1,27 @@
+projection;
+strict ( 2 );
+use draft;
+
+define behavior for ZC_TOTAL_DM //alias <alias_name>
+use etag
+{
+  use create;
+  use update;
+  use delete;
+
+  use action Edit;
+  use action Activate;
+  use action Discard;
+  use action Prepare;
+  use action Resume;
+
+  use association _totoindi { create; with draft; }
+}
+
+define behavior for ZC_INDI_DM //alias <alias_name>
+{
+  use update;
+  use delete;
+
+  use association _inditotot { with draft; }
+}

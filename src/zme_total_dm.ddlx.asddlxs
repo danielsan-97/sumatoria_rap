@@ -1,0 +1,55 @@
+@Metadata.layer: #CORE
+
+@UI.headerInfo:{
+    typeName: 'Vendedor', 
+    typeNamePlural: 'Vendedores',
+    title: { type: #STANDARD , value: 'cc_vendedor'},
+             description: { type: #STANDARD, value: 'venta'}
+           }
+
+annotate entity ZC_TOTAL_DM
+    with 
+{
+
+    @UI.facet: [{ 
+                id: 'venta_total', 
+                purpose: #STANDARD, 
+                position: 10,
+                label: 'Venta',
+                type: #IDENTIFICATION_REFERENCE},
+               {
+                 id:'individual',
+                 purpose: #STANDARD,
+                 type: #LINEITEM_REFERENCE,
+                 label: 'Clientes',
+                 position: 20,
+                 targetElement: '_totoindi'
+               }]
+        
+    @UI.lineItem: [{ position: 10, label: 'Vendedor' }]
+    @UI.identification: [{ position: 10, label: 'Vendedor' }]    
+    cc_vendedor;
+    
+    @UI.lineItem: [{ position: 20, label: 'Venta Total' }]
+    @UI.identification: [{ position: 20, label: 'Venta' }]
+    venta;
+    
+    @UI.lineItem: [{ position: 30, label: 'Moneda' }]
+    @UI.identification: [{ position: 30, label: 'Mon' }]
+    moneda;
+    
+    @UI.hidden: true
+    created_by;
+    
+    @UI.hidden: true
+    created_at;
+    
+    @UI.hidden: true
+    last_changed_by;
+    
+    @UI.hidden: true
+    last_change_at;
+    
+//    @UI.hidden: true
+//    _totoindi;
+}
